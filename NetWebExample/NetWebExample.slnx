@@ -17,4 +17,5 @@
   <Project Path="16_Web_Api/16_Web_Api.csproj" Id="89f84b45-93dc-4a00-bf3f-612aa00ba11d" />
   <Project Path="17_Ado.Net/17_Ado.Net.csproj" Id="65cdd142-a45a-4431-bde3-13c71202739e" />
   <Project Path="18_Dapper/18_Dapper.csproj" Id="23cb3693-d83f-4e51-b112-4bc75ad652e6" />
+  <Project Path="19_RestorantUygulamasi/19_RestorantUygulamasi.csproj" Id="a6ecc6c6-fa41-46cf-95e1-d7081c0dcfd6" />
 </Solution>
