@@ -1,0 +1,35 @@
+@model List<LogTablosu>
+@{
+    ViewData["Title"] = "Tüm Rezervasyonlar";
+}
+<h2 class="mb-4">Rezervasyon geçmişi</h2>
+<p class="text-muted">LogTablosu'ndan gelir: rezervasyon silinse bile kayıt burada kalır.</p>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Henüz rezervasyon kaydı yok.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Müşteri</th>
+                <th>Rezervasyon Tarihi</th>
+                <th>Oluşturma Tarihi</th>
+                <th>Masa Id</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var kayit in Model)
+            {
+                <tr>
+                    <td>@kayit.MusteriAdi</td>
+                    <td>@kayit.RezervasyonTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@kayit.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@kayit.MasaId</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

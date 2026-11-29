@@ -1,0 +1,25 @@
+﻿@model Rezervasyon
+@{
+    ViewData["Title"] = "Masa " + ViewBag.MasaNumarasi + " - Rezervasyon Sil";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Masa @ViewBag.MasaNumarasi - Rezervasyon Sil</h4>
+            </div>
+            <div class="card-body">
+                <p>Bu Rezervasyonu silmek istediğinize emin misiniz ?</p>
+                <p><b>Müşteri:</b>@Model.MusteriAdi</p>
+                <p><b>Tarih:</b>@Model.RezervasyonTarihi.ToString("dd.MM.yyyy HH:mm")</p>
+                <form asp-action="Sil" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-danger">Evet,Sil</button>
+                        <a asp-action="Detay" asp-route-masaId="@ViewBag.MasaId" class="btn btn-secondary">Vazgeç</a>
+                    </div> 
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

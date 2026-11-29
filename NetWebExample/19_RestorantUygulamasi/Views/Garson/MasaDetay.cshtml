@@ -1,0 +1,67 @@
+@model MasaDetayViewModel
+@{
+    ViewData["Title"] = "Masa Detay";
+}
+<h2 class="mb-4">Masa @Model.Masa.MasaNumarasi Detayı</h2>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">
+            Masa durumu:
+            <span class="@(Model.Masa.DoluMu ? "text-danger" : "text-success")">@(Model.Masa.DoluMu ? "Dolu" : "Boş")</span>
+        </h5>
+    </div>
+    <div class="card-body">
+        @if (Model.Masa.DoluMu && Model.AktifRezervasyonId.HasValue)
+        {
+            var aktifRezervasyon = Model.BugunRezervasyonlar.FirstOrDefault(r => r.Id == Model.AktifRezervasyonId);
+            if (aktifRezervasyon is not null)
+            {
+                <div class="alert alert-info">
+                    <h5>Aktif rezervasyon</h5>
+                    <p><b>Müşteri:</b> @aktifRezervasyon.MusteriAdi</p>
+                    <p><b>Saat:</b> @aktifRezervasyon.RezervasyonTarihi.ToString("HH:mm")</p>
+                    <form asp-controller="Garson" asp-action="MasayiBosalt" method="post">
+                        <input type="hidden" name="masaId" value="@Model.Masa.Id" />
+                        <button type="submit" class="btn btn-warning">Masayı Boşalt</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">Aktif rezervasyon kaydı bulunamadı (bugüne ait değil veya silinmiş).</div>
+            }
+        }
+        else if (Model.Masa.DoluMu)
+        {
+            <div class="alert alert-warning">Masa dolu ama aktif rezervasyon seçilmemiş.</div>
+        }
+
+        @if (Model.BugunRezervasyonlar.Count > 0)
+        {
+            <h5>Bugünkü rezervasyonlar</h5>
+            <ul class="list-group">
+                @foreach (var rezervasyon in Model.BugunRezervasyonlar)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div><b>@rezervasyon.MusteriAdi</b> - @rezervasyon.RezervasyonTarihi.ToString("HH:mm")</div>
+                        @if (!Model.Masa.DoluMu || !Model.AktifRezervasyonId.HasValue)
+                        {
+                            <form asp-controller="Garson" asp-action="RezervasyonAktifEt" method="post" class="d-inline">
+                                <input type="hidden" name="rezervasyonId" value="@rezervasyon.Id" />
+                                <button type="submit" class="btn btn-success btn-sm">Aktif Et</button>
+                            </form>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted mb-0">Bugün için rezervasyon yok.</p>
+        }
+    </div>
+</div>
+
+<a asp-controller="Garson" asp-action="Index" class="btn btn-secondary">Masalara dön</a>
+<a asp-controller="Rezervasyon" asp-action="Detay" asp-route-masaId="@Model.Masa.Id" class="btn btn-outline-primary">Tüm rezervasyonlar</a>

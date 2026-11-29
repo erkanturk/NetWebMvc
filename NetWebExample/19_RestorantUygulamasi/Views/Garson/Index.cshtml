@@ -1,0 +1,45 @@
+﻿@model List<MasaListeViewModel>
+@{
+    ViewData["Title"] = "Masalar";
+}
+<h2 class="mb-4">Masalar</h2>
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-3 mb-3">
+
+            <div class="card text-white @(item.Masa.DoluMu ? "bg-danger" : "bg-primary")">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Masa @item.Masa.MasaNumarasi</h5>
+
+                    @if (item.Masa.DoluMu && item.AktifRezervasyon is not null)
+                    {
+                        <p class="card-text">
+                            <strong>Dolu</strong><br />
+                            <small>Müşteri: <strong>@item.AktifRezervasyon.MusteriAdi</strong></small><br />
+                            <small>Saat: <strong>@item.AktifRezervasyon.RezervasyonTarihi.ToString("HH:mm")</strong></small>
+                        </p>
+                    }
+                    else if (item.Masa.DoluMu)
+                    {
+                        <p class="card-text"><strong>Dolu</strong></p>
+                    }
+                    else
+                    {
+                        <p class="card-text"><strong>Boş</strong></p>
+                    }
+
+                    <div class="d-flex justify-content-center">
+                        <a asp-controller="Rezervasyon" asp-action="Detay" asp-route-masaId="@item.Masa.Id" class="btn btn-light btn-sm me-2">Rezervasyonlar</a>
+                        <form asp-controller="Garson" asp-action="DurumDegistir" method="post" class="d-inline">
+                            <input type="hidden" name="masaId" value="@item.Masa.Id" />
+                            <button type="submit" class="btn btn-sm @(item.Masa.DoluMu ? "btn-success" : "btn-warning")">
+                                @(item.Masa.DoluMu ? "Boş Yap" : "Dolu Yap")
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
